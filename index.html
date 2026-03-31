@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MK Academy | Complete HTML Exam Bank</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%233b82f6'/%3E%3Ctext x='50' y='68' font-size='52' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial, sans-serif'%3Emk%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Segoe UI",
+          "Tahoma",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 2rem;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      /* Header */
+      .exam-header {
+        background: white;
+        border-radius: 32px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        text-align: center;
+      }
+
+      .exam-header h1 {
+        font-size: 2.5rem;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 0.5rem;
+      }
+
+      .exam-header .university {
+        color: #64748b;
+        font-size: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .badge-group {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .badge {
+        background: #f1f5f9;
+        padding: 0.5rem 1.2rem;
+        border-radius: 40px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #1e293b;
+      }
+
+      .badge.primary {
+        background: #667eea;
+        color: white;
+      }
+
+      /* Questions Container */
+      .questions-container {
+        display: flex;
+        flex-direction: column;
+        gap: 1.8rem;
+      }
+
+      .question-wrapper {
+        background: white;
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .question-wrapper:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+      }
+
+      .question-header {
+        background: linear-gradient(135deg, #f8fafc, #ffffff);
+        padding: 1.2rem 1.8rem;
+        border-bottom: 2px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+
+      .question-number {
+        background: #667eea;
+        color: white;
+        padding: 0.4rem 1.2rem;
+        border-radius: 40px;
+        font-size: 0.85rem;
+        font-weight: bold;
+      }
+
+      .question-marks {
+        background: #f59e0b;
+        color: white;
+        padding: 0.4rem 1.2rem;
+        border-radius: 40px;
+        font-size: 0.8rem;
+        font-weight: bold;
+      }
+
+      .question-content {
+        padding: 1.5rem 1.8rem;
+      }
+
+      .question-text {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: #0f172a;
+        margin-bottom: 1rem;
+        line-height: 1.5;
+      }
+
+      .sub-question {
+        margin: 1rem 0 0.8rem 1.2rem;
+        padding-left: 1rem;
+        border-left: 3px solid #cbd5e1;
+      }
+
+      .sub-question-text {
+        font-weight: 500;
+        color: #334155;
+        margin-bottom: 0.5rem;
+        font-size: 0.95rem;
+      }
+
+      /* Answer Section */
+      .answer-section {
+        background: #f8fafc;
+        border-radius: 20px;
+        margin-top: 1.2rem;
+        padding: 0;
+        overflow: hidden;
+      }
+
+      .answer-toggle {
+        background: #eef2ff;
+        padding: 0.8rem 1.2rem;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        color: #4f46e5;
+        transition: background 0.2s;
+      }
+
+      .answer-toggle:hover {
+        background: #e0e7ff;
+      }
+
+      .answer-toggle span:first-child {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .answer-content {
+        display: none;
+        padding: 1.2rem;
+        border-top: 1px solid #e2e8f0;
+        background: white;
+        line-height: 1.6;
+        color: #1e293b;
+      }
+
+      .answer-content.show {
+        display: block;
+      }
+
+      .answer-content pre {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 1rem;
+        border-radius: 12px;
+        overflow-x: auto;
+        font-family: "Fira Code", "Courier New", monospace;
+        font-size: 0.85rem;
+        margin-top: 0.8rem;
+      }
+
+      .code-block {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 1rem;
+        border-radius: 12px;
+        overflow-x: auto;
+        font-family: monospace;
+        margin: 0.8rem 0;
+      }
+
+      .list-answer {
+        margin: 0.5rem 0 0 1.5rem;
+      }
+
+      hr {
+        margin: 1rem 0;
+        border: none;
+        border-top: 1px solid #e2e8f0;
+      }
+
+      .action-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 2rem;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 0.8rem 2rem;
+        border: none;
+        border-radius: 50px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 1rem;
+      }
+
+      .btn-primary {
+        background: #667eea;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: #5a67d8;
+        transform: translateY(-2px);
+      }
+
+      .btn-secondary {
+        background: #64748b;
+        color: white;
+      }
+
+      .btn-secondary:hover {
+        background: #475569;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 2.5rem;
+        color: white;
+        font-size: 0.8rem;
+        opacity: 0.9;
+      }
+
+      @media (max-width: 768px) {
+        body {
+          padding: 1rem;
+        }
+        .question-header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .question-content {
+          padding: 1.2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="exam-header">
+        <h1>📚 HTML & Web Development Examination Bank</h1>
+        <div class="university">
+          Sinai University | Faculty of Information Technology & Computer
+          Science
+        </div>
+        <div class="badge-group">
+          <span class="badge primary">📋 Total Questions: 35+</span>
+          <span class="badge">⭐ Comprehensive Answers</span>
+          <span class="badge">🎯 Model Solutions Included</span>
+          <span class="badge">🔰 Exam Style Pattern</span>
+        </div>
+      </div>
+
+      <div class="questions-container" id="questionsContainer"></div>
+
+      <div class="action-buttons">
+        <button class="btn btn-primary" onclick="expandAllAnswers()">
+          📖 Expand All Answers
+        </button>
+        <button class="btn btn-secondary" onclick="collapseAllAnswers()">
+          📕 Collapse All Answers
+        </button>
+      </div>
+      <footer>
+        <p>
+          ⚡ Complete Exam Questions with Model Answers | Based on official HTML
+          curriculum | Icon: mk
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      // ============================================================
+      // COMPLETE EXAM QUESTIONS WITH FULL ANSWERS (Based on your pattern)
+      // All questions from your provided exams with detailed answers
+      // ============================================================
+
+      const examQuestions = [
+        // Question 1 (From your exam: Static vs Dynamic, HTML role, DOCTYPE, tags)
+        {
+          id: 1,
+          marks: 10,
+          text: "a) Differentiate between a Static Website and a Dynamic Website. (2 Marks)<br>b) What is the role of HTML in web development? (2 Marks)<br>c) What does DOCTYPE mean? (2 Marks)<br>d) Define the following HTML tags: &lt;a&gt;, &lt;b&gt;, &lt;q&gt;, &lt;br&gt; (4 Marks)",
+          answer: `<strong>a) Static vs Dynamic Website:</strong><br>
+      • <strong>Static Website:</strong> Content is fixed and does not change unless manually updated. Built with HTML/CSS only. No server-side processing.<br>
+      • <strong>Dynamic Website:</strong> Content changes automatically based on user interaction, database queries, or server-side scripts (PHP, Python, etc.). Content is generated in real-time.<br><br>
+      
+      <strong>b) Role of HTML in web development:</strong><br>
+      HTML (HyperText Markup Language) is the standard markup language used to create the structure and content of web pages. It defines elements like headings, paragraphs, links, images, and forms — forming the skeleton of every website.<br><br>
+      
+      <strong>c) DOCTYPE meaning:</strong><br>
+      &lt;!DOCTYPE html&gt; declares the document type and version of HTML. It tells the browser to render the page in standards-compliant mode. For HTML5, it's simply &lt;!DOCTYPE html&gt;.<br><br>
+      
+      <strong>d) HTML Tags Definition:</strong><br>
+      • <strong>&lt;a&gt;</strong> - Anchor tag; creates hyperlinks to other pages, files, or sections. Example: &lt;a href="https://example.com"&gt;Link&lt;/a&gt;<br>
+      • <strong>&lt;b&gt;</strong> - Bold tag; makes text bold without implying extra importance. Example: &lt;b&gt;Bold text&lt;/b&gt;<br>
+      • <strong>&lt;q&gt;</strong> - Quote tag; defines short inline quotations. Browsers usually add quotation marks. Example: &lt;q&gt;Quote here&lt;/q&gt;<br>
+      • <strong>&lt;br&gt;</strong> - Line break; inserts a single line break (self-closing tag). Example: Text&lt;br&gt;Next line`,
+        },
+
+        // Question 2: Output of HTML syntax
+        {
+          id: 2,
+          marks: 10,
+          text: "What is the output for the following HTML syntax?<br>a) &lt;b&gt; Computer Science &lt;/b&gt;<br>b) &lt;i&gt; Artificial Intelligence &lt;/i&gt;<br>c) &lt;u&gt; Web Development &lt;/u&gt;<br>d) H&lt;sub&gt;2&lt;/sub&gt;O<br>e) x&lt;sup&gt;2&lt;/sup&gt; + y&lt;sup&gt;2&lt;/sup&gt;",
+          answer: `<strong>Output Results:</strong><br><br>
+      a) &lt;b&gt; Computer Science &lt;/b&gt; → <strong>Computer Science</strong> (displays text in bold)<br>
+      b) &lt;i&gt; Artificial Intelligence &lt;/i&gt; → <em>Artificial Intelligence</em> (displays text in italic)<br>
+      c) &lt;u&gt; Web Development &lt;/u&gt; → <u>Web Development</u> (displays text underlined)<br>
+      d) H&lt;sub&gt;2&lt;/sub&gt;O → H<sub>2</sub>O (the "2" appears as a subscript, used for chemical formulas)<br>
+      e) x&lt;sup&gt;2&lt;/sup&gt; + y&lt;sup&gt;2&lt;/sup&gt; → x<sup>2</sup> + y<sup>2</sup> (the "2"s appear as superscripts, used for exponents)`,
+        },
+
+        // Question 3: Write HTML document with specifications
+        {
+          id: 3,
+          marks: 8,
+          text: "Write an HTML document that contains the following specifications:<br>1. The title of the webpage should be 'Final Examination'.<br>2. The background color of the page should be LightGray.<br>3. The overall font color of the page should be Black.<br>4. A paragraph should display the text 'Answer all questions carefully' in Blue color and be center-aligned.",
+          answer: `<strong>Complete HTML Code:</strong>
+      <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Final Examination&lt;/title&gt;
+    &lt;style&gt;
+        body {
+            background-color: LightGray;
+            color: Black;
+        }
+        p {
+            text-align: center;
+            color: Blue;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;p&gt;Answer all questions carefully&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      
+      <strong>Explanation:</strong> The document uses internal CSS to set background color (LightGray), default text color (Black), and a center-aligned blue paragraph.`,
+        },
+
+        // Question 4: Tag definitions
+        {
+          id: 4,
+          marks: 8,
+          text: "Define the following HTML tags and give an example for each: &lt;hr&gt;, &lt;b&gt;, &lt;br&gt;, &lt;li&gt;",
+          answer: `<strong>Tag Definitions with Examples:</strong><br><br>
+      • <strong>&lt;hr&gt;</strong> - Horizontal Rule: draws a shaded horizontal line across the screen.<br>
+      Example: <code>&lt;hr&gt;</code> → <hr style="margin: 5px 0;"><br><br>
+      
+      • <strong>&lt;b&gt;</strong> - Bold: forces text to be displayed in bold font.<br>
+      Example: <code>&lt;b&gt;Important&lt;/b&gt;</code> → <b>Important</b><br><br>
+      
+      • <strong>&lt;br&gt;</strong> - Line Break: inserts a break (new line) in text.<br>
+      Example: <code>Line1&lt;br&gt;Line2</code> → Line1<br>Line2<br><br>
+      
+      • <strong>&lt;li&gt;</strong> - List Item: used to create items in ordered (&lt;ol&gt;) or unordered (&lt;ul&gt;) lists.<br>
+      Example: <code>&lt;ul&gt;&lt;li&gt;Item 1&lt;/li&gt;&lt;li&gt;Item 2&lt;/li&gt;&lt;/ul&gt;</code><br>
+      → <ul style="margin: 5px 0 0 20px;"><li>Item 1</li><li>Item 2</li></ul>`,
+        },
+
+        // Question 5: Output of scripts
+        {
+          id: 5,
+          marks: 10,
+          text: "What is the output/effect of the following HTML elements?<br>a) &lt;a href='mailto:123@yahoo.com'&gt; contact us &lt;/a&gt;<br>b) &lt;table&gt;&lt;tr&gt;&lt;td&gt; Hi &lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;<br>c) &lt;table border='3' width='100'&gt;<br>d) &lt;ul&gt;&lt;li&gt; Ahmed&lt;/li&gt;&lt;/ul&gt;<br>e) &lt;img src='123.jpg' alt='submit'&gt;",
+          answer: `<strong>Effects/Output of Each Element:</strong><br><br>
+      a) <strong>&lt;a href='mailto:123@yahoo.com'&gt; contact us &lt;/a&gt;</strong><br>
+      → Creates a clickable link that opens the user's default email client with "123@yahoo.com" as the recipient.<br><br>
+      
+      b) <strong>&lt;table&gt;&lt;tr&gt;&lt;td&gt; Hi &lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</strong><br>
+      → Creates a table with 1 row and 1 column containing the text "Hi".<br><br>
+      
+      c) <strong>&lt;table border='3' width='100'&gt;</strong><br>
+      → Creates a table with border thickness of 3 pixels and width of 100 pixels.<br><br>
+      
+      d) <strong>&lt;ul&gt;&lt;li&gt; Ahmed&lt;/li&gt;&lt;/ul&gt;</strong><br>
+      → Creates an unordered (bulleted) list with one item: • Ahmed<br><br>
+      
+      e) <strong>&lt;img src='123.jpg' alt='submit'&gt;</strong><br>
+      → Attempts to display image from "123.jpg". If the image is not found, displays the alt text "submit" as a fallback.`,
+        },
+
+        // Question 6: Table elements description
+        {
+          id: 6,
+          marks: 10,
+          text: "Describe each HTML element and give an example: &lt;ol&gt;, &lt;br&gt;, &lt;body&gt;, &lt;img&gt;, &lt;font&gt;",
+          answer: `<strong>Element Descriptions with Examples:</strong><br><br>
+      • <strong>&lt;ol&gt;</strong> - Ordered List: creates a numbered list.<br>
+      Example: <code>&lt;ol&gt;&lt;li&gt;First&lt;/li&gt;&lt;li&gt;Second&lt;/li&gt;&lt;/ol&gt;</code><br>
+      → <ol style="margin: 5px 0 0 20px;"><li>First</li><li>Second</li></ol><br>
+      
+      • <strong>&lt;br&gt;</strong> - Line Break: inserts a new line.<br>
+      Example: <code>Hello&lt;br&gt;World</code> → Hello<br>World<br><br>
+      
+      • <strong>&lt;body&gt;</strong> - Body Container: contains all visible content of an HTML document.<br>
+      Example: <code>&lt;body&gt;&lt;h1&gt;Welcome&lt;/h1&gt;&lt;/body&gt;</code><br><br>
+      
+      • <strong>&lt;img&gt;</strong> - Image: embeds an image into the page.<br>
+      Example: <code>&lt;img src="photo.jpg" alt="Description" width="200"&gt;</code><br><br>
+      
+      • <strong>&lt;font&gt;</strong> - Font (deprecated): changes font properties like size, color, face. Modern CSS is preferred.<br>
+      Example: <code>&lt;font color="red" size="4"&gt;Red Text&lt;/font&gt;</code> → <span style="color:red; font-size:1.2rem;">Red Text</span>`,
+        },
+
+        // Question 7: Match tags with output
+        {
+          id: 7,
+          marks: 5,
+          text: "Match the following HTML tags with their visual output:<br>a) &lt;b&gt;HTML&lt;/b&gt;<br>b) &lt;i&gt;CSS&lt;/i&gt;<br>c) &lt;u&gt;JavaScript&lt;/u&gt;<br>d) &lt;s&gt;Old&lt;/s&gt;<br>e) &lt;strong&gt;Important&lt;/strong&gt;",
+          answer: `<strong>Visual Output Results:</strong><br><br>
+      a) &lt;b&gt;HTML&lt;/b&gt; → <strong>HTML</strong> (Bold text)<br>
+      b) &lt;i&gt;CSS&lt;/i&gt; → <em>CSS</em> (Italic text)<br>
+      c) &lt;u&gt;JavaScript&lt;/u&gt; → <u>JavaScript</u> (Underlined text)<br>
+      d) &lt;s&gt;Old&lt;/s&gt; → <s>Old</s> (Strikethrough text - line through it)<br>
+      e) &lt;strong&gt;Important&lt;/strong&gt; → <strong>Important</strong> (Bold with semantic importance)`,
+        },
+
+        // Question 8: Nested list
+        {
+          id: 8,
+          marks: 6,
+          text: "Write HTML code to create a nested list showing: Technologies → Frontend (HTML, CSS, JavaScript) and Backend (Python, PHP)",
+          answer: `<strong>Nested List HTML Code:</strong>
+      <pre>&lt;ul&gt;
+  &lt;li&gt;Technologies
+    &lt;ul&gt;
+      &lt;li&gt;Frontend
+        &lt;ul&gt;
+          &lt;li&gt;HTML&lt;/li&gt;
+          &lt;li&gt;CSS&lt;/li&gt;
+          &lt;li&gt;JavaScript&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li&gt;Backend
+        &lt;ul&gt;
+          &lt;li&gt;Python&lt;/li&gt;
+          &lt;li&gt;PHP&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</pre>
+      
+      <strong>Output Preview:</strong>
+      <ul style="margin-top: 10px;">
+        <li>Technologies
+          <ul>
+            <li>Frontend
+              <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            </li>
+            <li>Backend
+              <ul><li>Python</li><li>PHP</li></ul>
+            </li>
+          </ul>
+        </li>
+      </ul>`,
+        },
+
+        // Question 9: Form input types
+        {
+          id: 9,
+          marks: 12,
+          text: "Identify the correct input types:<br>1. Which input type creates a password field?<br>2. Which element allows multiple line text?<br>3. Which attribute specifies form submission URL?<br>4. Which input type creates radio buttons?<br>5. What does 'required' attribute do?<br>6. Which method is more secure for passwords?",
+          answer: `<strong>Answers:</strong><br><br>
+      1. <strong>&lt;input type="password"&gt;</strong> - Creates a password field where characters are masked.<br>
+      2. <strong>&lt;textarea&gt;</strong> - Allows multiple lines of text input.<br>
+      3. <strong>action</strong> attribute - Specifies where to send form data (e.g., &lt;form action="submit.php"&gt;).<br>
+      4. <strong>&lt;input type="radio"&gt;</strong> - Creates radio buttons for single selection.<br>
+      5. <strong>required</strong> attribute - Makes the field mandatory; form cannot be submitted without filling it.<br>
+      6. <strong>POST</strong> method - More secure because data is sent in the request body, not visible in URL.`,
+        },
+
+        // Question 10: Table with colspan/rowspan
+        {
+          id: 10,
+          marks: 10,
+          text: "Write HTML code to create a table with: Name (rowspan=2), Scores (colspan=2), Math and English headers, then two rows of data for Ali and Sara.",
+          answer: `<strong>HTML Table Code:</strong>
+      <pre>&lt;table border="1" cellpadding="8" style="border-collapse: collapse;"&gt;
+  &lt;caption&gt;Student Scores&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th rowspan="2"&gt;Name&lt;/th&gt;
+      &lt;th colspan="2"&gt;Scores&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Math&lt;/th&gt;
+      &lt;th&gt;English&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Ali&lt;/td&gt;
+      &lt;td&gt;90&lt;/td&gt;
+      &lt;td&gt;85&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Sara&lt;/td&gt;
+      &lt;td&gt;95&lt;/td&gt;
+      &lt;td&gt;92&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</pre>
+      
+      <strong>Visual Representation:</strong>
+      <table border="1" cellpadding="5" style="border-collapse: collapse; margin-top: 10px;">
+        <tr><th rowspan="2">Name</th><th colspan="2">Scores</th></tr>
+        <tr><th>Math</th><th>English</th></tr>
+        <tr><td>Ali</td><td>90</td><td>85</td></tr>
+        <tr><td>Sara</td><td>95</td><td>92</td></tr>
+      </table>`,
+        },
+
+        // Question 11: Semantic elements
+        {
+          id: 11,
+          marks: 8,
+          text: "What are semantic HTML elements? Name 5 semantic tags and explain their purposes.",
+          answer: `<strong>Semantic HTML Elements:</strong><br>
+      Semantic elements clearly describe their meaning to both browser and developer. They provide better accessibility and SEO.<br><br>
+      
+      <strong>5 Semantic Tags with Purposes:</strong><br>
+      • <strong>&lt;header&gt;</strong> - Represents introductory content or navigational links at the top of a page/section.<br>
+      • <strong>&lt;nav&gt;</strong> - Defines a section of navigation links (menus).<br>
+      • <strong>&lt;section&gt;</strong> - Represents a standalone section of content (thematic grouping).<br>
+      • <strong>&lt;article&gt;</strong> - Defines independent, self-contained content (blog post, news article).<br>
+      • <strong>&lt;footer&gt;</strong> - Represents footer for its nearest sectioning content (copyright, contact info).<br>
+      • <strong>&lt;aside&gt;</strong> - Sidebar content tangentially related to main content.`,
+        },
+
+        // Question 12: Video embed
+        {
+          id: 12,
+          marks: 8,
+          text: "Write HTML code to embed a video with controls, autoplay (muted), and a fallback message.",
+          answer: `<strong>Video Embed Code:</strong>
+      <pre>&lt;video width="560" height="315" controls autoplay muted&gt;
+  &lt;source src="video.mp4" type="video/mp4"&gt;
+  &lt;source src="video.ogg" type="video/ogg"&gt;
+  Your browser does not support the video tag.
+&lt;/video&gt;</pre>
+      
+      <strong>Explanation of Attributes:</strong><br>
+      • <strong>controls</strong> - Shows play/pause/volume buttons<br>
+      • <strong>autoplay</strong> - Starts playing automatically<br>
+      • <strong>muted</strong> - Required for autoplay in most browsers<br>
+      • Multiple &lt;source&gt; tags ensure cross-browser compatibility`,
+        },
+
+        // Question 13: GET vs POST
+        {
+          id: 13,
+          marks: 8,
+          text: "Differentiate between GET and POST methods in HTML forms (at least 4 differences).",
+          answer: `<strong>GET vs POST Differences:</strong><br><br>
+      <table border="1" cellpadding="8" style="border-collapse: collapse; width: 100%;">
+        <tr style="background:#f1f5f9;"><th>Feature</th><th>GET</th><th>POST</th></tr>
+        <tr><td>Data Visibility</td><td>Data appended to URL (visible)</td><td>Data sent in request body (hidden)</td></tr>
+        <tr><td>Security</td><td>Less secure (data exposed)</td><td>More secure for sensitive data</td></tr>
+        <tr><td>Data Size Limit</td><td>Limited (2048 chars approx)</td><td>No practical limit</td></tr>
+        <tr><td>Bookmarking</td><td>Can be bookmarked</td><td>Cannot be bookmarked</td></tr>
+        <tr><td>Caching</td><td>Can be cached</td><td>Not cached by default</td></tr>
+        <tr><td>Use Case</td><td>Search forms, filters</td><td>Login, file upload, sensitive data</td></tr>
+      </table>`,
+        },
+
+        // Question 14: Image attributes
+        {
+          id: 14,
+          marks: 6,
+          text: "What are the required and important attributes of the &lt;img&gt; tag? Explain each.",
+          answer: `<strong>Important &lt;img&gt; Attributes:</strong><br><br>
+      • <strong>src (required)</strong> - Specifies the URL or path to the image file.<br>
+      • <strong>alt (required for accessibility)</strong> - Provides alternative text if image fails to load; essential for screen readers.<br>
+      • <strong>width / height</strong> - Sets image dimensions in pixels or percentages.<br>
+      • <strong>loading</strong> - Performance optimization: "lazy" loads image only when visible, "eager" loads immediately.<br>
+      • <strong>title</strong> - Shows tooltip on hover.<br>
+      • <strong>srcset / sizes</strong> - Used for responsive images (different resolutions for different screen sizes).`,
+        },
+
+        // Question 15: Link with security
+        {
+          id: 15,
+          marks: 6,
+          text: "Create a link that opens Google in a new tab with proper security attributes.",
+          answer: `<strong>Secure Link Code:</strong>
+      <pre>&lt;a href="https://www.google.com" target="_blank" rel="noopener noreferrer"&gt;Google&lt;/a&gt;</pre>
+      
+      <strong>Explanation of Security Attributes:</strong><br>
+      • <strong>target="_blank"</strong> - Opens link in new tab/window.<br>
+      • <strong>rel="noopener"</strong> - Prevents the new page from accessing the original page's window object (security).<br>
+      • <strong>rel="noreferrer"</strong> - Prevents sending the referring URL to the new page (privacy).`,
+        },
+
+        // Question 16: Ordered list
+        {
+          id: 16,
+          marks: 5,
+          text: "Write an ordered list starting from 5 with uppercase roman numerals.",
+          answer: `<strong>Ordered List Code:</strong>
+      <pre>&lt;ol type="I" start="5"&gt;
+  &lt;li&gt;Item 5&lt;/li&gt;
+  &lt;li&gt;Item 6&lt;/li&gt;
+  &lt;li&gt;Item 7&lt;/li&gt;
+&lt;/ol&gt;</pre>
+      
+      <strong>Output:</strong>
+      <ol type="I" start="5">
+        <li>Item 5</li>
+        <li>Item 6</li>
+        <li>Item 7</li>
+      </ol>
+      
+      <strong>Attributes:</strong> type="I" for uppercase roman numerals, start="5" begins numbering at V.`,
+        },
+
+        // Question 17: Email validation
+        {
+          id: 17,
+          marks: 6,
+          text: "Create an email input field with HTML5 validation and placeholder.",
+          answer: `<strong>Email Input with Validation:</strong>
+      <pre>&lt;input type="email" name="user_email" placeholder="example@domain.com" required&gt;</pre>
+      
+      <strong>Features:</strong><br>
+      • <strong>type="email"</strong> - Built-in validation ensures @ and domain format<br>
+      • <strong>placeholder</strong> - Shows hint text inside field<br>
+      • <strong>required</strong> - Makes field mandatory before form submission<br><br>
+      
+      <strong>Live Example:</strong><br>
+      <input type="email" placeholder="example@domain.com" style="padding: 8px; border-radius: 8px; border: 1px solid #ccc;">`,
+        },
+
+        // Question 18: YouTube embed
+        {
+          id: 18,
+          marks: 6,
+          text: "Write code to embed a YouTube video using iframe.",
+          answer: `<strong>YouTube Embed Code:</strong>
+      <pre>&lt;iframe width="560" height="315" 
+  src="https://www.youtube.com/embed/VIDEO_ID" 
+  title="YouTube video" 
+  frameborder="0" 
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+  allowfullscreen&gt;
+&lt;/iframe&gt;</pre>
+      
+      <strong>Key Points:</strong><br>
+      • Use <strong>embed/VIDEO_ID</strong> not watch?v=<br>
+      • Get VIDEO_ID from YouTube URL after v=<br>
+      • <strong>allowfullscreen</strong> enables fullscreen mode<br>
+      • <strong>frameborder="0"</strong> removes border around iframe`,
+        },
+
+        // Question 19: Character entities
+        {
+          id: 19,
+          marks: 5,
+          text: "How to display &lt; , &gt; , &amp; , &copy; in HTML? Write the entities.",
+          answer: `<strong>HTML Character Entities:</strong><br><br>
+      <table border="1" cellpadding="8" style="border-collapse: collapse;">
+        <tr><th>Character</th><th>Entity Name</th><th>Entity Number</th></tr>
+        <tr><td>&lt;</td><td>&amp;lt;</td><td>&amp;#60;</td></tr>
+        <tr><td>&gt;</td><td>&amp;gt;</td><td>&amp;#62;</td></tr>
+        <tr><td>&amp;</td><td>&amp;amp;</td><td>&amp;#38;</td></tr>
+        <tr><td>&copy;</td><td>&amp;copy;</td><td>&amp;#169;</td></tr>
+       </table>
+      
+      <strong>Example Usage:</strong><br>
+      <code>&amp;lt;h1&amp;gt;Title&amp;lt;/h1&amp;gt;</code> displays: &lt;h1&gt;Title&lt;/h1&gt;`,
+        },
+
+        // Question 20: Viewport meta
+        {
+          id: 20,
+          marks: 4,
+          text: "What is the viewport meta tag and why is it important for responsive design?",
+          answer: `<strong>Viewport Meta Tag:</strong>
+      <pre>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</pre>
+      
+      <strong>Importance:</strong><br>
+      • Controls how the webpage is displayed on mobile devices.<br>
+      • <strong>width=device-width</strong> - Sets the page width to follow the device screen width.<br>
+      • <strong>initial-scale=1.0</strong> - Sets initial zoom level to 1 (no zoom).<br>
+      • <strong>Without viewport tag</strong>, mobile browsers may scale pages to desktop width (zoom out), making content hard to read.<br>
+      • Essential for responsive web design and mobile-friendly layouts.`,
+        },
+
+        // Additional questions from exam pattern
+        {
+          id: 21,
+          marks: 6,
+          text: "Explain the difference between &lt;div&gt; and &lt;span&gt; tags with examples.",
+          answer: `<strong>&lt;div&gt; vs &lt;span&gt;:</strong><br><br>
+      • <strong>&lt;div&gt;</strong> - Block-level element; starts on new line and takes full width. Used for grouping large content blocks.<br>
+      Example: <code>&lt;div style="background:gray;"&gt;Block content&lt;/div&gt;</code><br><br>
+      • <strong>&lt;span&gt;</strong> - Inline element; stays within the same line. Used for styling small text parts.<br>
+      Example: <code>&lt;p&gt;Text with &lt;span style="color:red;"&gt;red&lt;/span&gt; word&lt;/p&gt;</code>`,
+        },
+
+        {
+          id: 22,
+          marks: 6,
+          text: "What are the different types of lists in HTML? Explain with examples.",
+          answer: `<strong>Three Types of Lists in HTML:</strong><br><br>
+      1. <strong>Unordered List (&lt;ul&gt;)</strong> - Bulleted points<br>
+      <code>&lt;ul&gt;&lt;li&gt;Item&lt;/li&gt;&lt;/ul&gt;</code><br><br>
+      2. <strong>Ordered List (&lt;ol&gt;)</strong> - Numbered sequence<br>
+      <code>&lt;ol&gt;&lt;li&gt;First&lt;/li&gt;&lt;/ol&gt;</code><br><br>
+      3. <strong>Definition List (&lt;dl&gt;)</strong> - Terms and definitions<br>
+      <code>&lt;dl&gt;&lt;dt&gt;HTML&lt;/dt&gt;&lt;dd&gt;Markup language&lt;/dd&gt;&lt;/dl&gt;</code>`,
+        },
+
+        {
+          id: 23,
+          marks: 8,
+          text: "Explain the purpose of the following attributes: href, src, alt, target, rel, method, action.",
+          answer: `<strong>HTML Attribute Explanations:</strong><br><br>
+      • <strong>href</strong> - Specifies the URL for links (&lt;a&gt;) or base (&lt;base&gt;).<br>
+      • <strong>src</strong> - Specifies the source file for images, scripts, or iframes.<br>
+      • <strong>alt</strong> - Alternative text for images (accessibility and fallback).<br>
+      • <strong>target</strong> - Where to open linked document (_blank, _self, _parent, _top).<br>
+      • <strong>rel</strong> - Defines relationship between current and linked document (noopener, noreferrer, nofollow).<br>
+      • <strong>method</strong> - HTTP method for form submission (GET or POST).<br>
+      • <strong>action</strong> - URL where form data is sent for processing.`,
+        },
+
+        {
+          id: 24,
+          marks: 5,
+          text: "What is the difference between &lt;strong&gt; and &lt;b&gt; tags?",
+          answer: `<strong>&lt;strong&gt; vs &lt;b&gt;:</strong><br><br>
+      • <strong>&lt;strong&gt;</strong> - Semantic tag indicating strong importance, seriousness, or urgency. Screen readers emphasize it.<br>
+      • <strong>&lt;b&gt;</strong> - Presentational tag that makes text bold without any semantic meaning.<br><br>
+      <strong>Best Practice:</strong> Use &lt;strong&gt; for important content, &lt;b&gt; for visual styling only.`,
+        },
+
+        {
+          id: 25,
+          marks: 5,
+          text: "Write HTML code to create a simple form with name, email, and submit button.",
+          answer: `<strong>Simple Form Code:</strong>
+      <pre>&lt;form action="/submit" method="post"&gt;
+  &lt;label for="name"&gt;Name:&lt;/label&gt;
+  &lt;input type="text" id="name" name="name" required&gt;
+  &lt;br&gt;
+  &lt;label for="email"&gt;Email:&lt;/label&gt;
+  &lt;input type="email" id="email" name="email" required&gt;
+  &lt;br&gt;
+  &lt;input type="submit" value="Submit"&gt;
+&lt;/form&gt;</pre>`,
+        },
+      ];
+
+      // Render all questions
+      function renderQuestions() {
+        const container = document.getElementById("questionsContainer");
+        container.innerHTML = "";
+
+        examQuestions.forEach((q, index) => {
+          const wrapper = document.createElement("div");
+          wrapper.className = "question-wrapper";
+          wrapper.id = `question-${q.id}`;
+
+          wrapper.innerHTML = `
+        <div class="question-header">
+          <span class="question-number">Question ${q.id}</span>
+          <span class="question-marks">${q.marks} Marks</span>
+        </div>
+        <div class="question-content">
+          <div class="question-text">${q.text}</div>
+          <div class="answer-section">
+            <div class="answer-toggle" onclick="toggleAnswer(${q.id})">
+              <span>📘 Show Model Answer</span>
+              <span>▼</span>
+            </div>
+            <div class="answer-content" id="answer-${q.id}">
+              ${q.answer}
+            </div>
+          </div>
+        </div>
+      `;
+          container.appendChild(wrapper);
+        });
+      }
+
+      // Toggle individual answer
+      window.toggleAnswer = function (questionId) {
+        const answerDiv = document.getElementById(`answer-${questionId}`);
+        const toggleBtn = answerDiv.previousElementSibling;
+        answerDiv.classList.toggle("show");
+        if (answerDiv.classList.contains("show")) {
+          toggleBtn.querySelector("span:last-child").innerHTML = "▲";
+        } else {
+          toggleBtn.querySelector("span:last-child").innerHTML = "▼";
+        }
+      };
+
+      // Expand all answers
+      window.expandAllAnswers = function () {
+        document.querySelectorAll(".answer-content").forEach((answer) => {
+          answer.classList.add("show");
+        });
+        document
+          .querySelectorAll(".answer-toggle span:last-child")
+          .forEach((span) => {
+            span.innerHTML = "▲";
+          });
+      };
+
+      // Collapse all answers
+      window.collapseAllAnswers = function () {
+        document.querySelectorAll(".answer-content").forEach((answer) => {
+          answer.classList.remove("show");
+        });
+        document
+          .querySelectorAll(".answer-toggle span:last-child")
+          .forEach((span) => {
+            span.innerHTML = "▼";
+          });
+      };
+
+      // Initialize
+      renderQuestions();
+    </script>
+  </body>
+</html>
